@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: windows-one-script-install
+status: backlog
+owner: client-provisioning
+---
+
 # Investigate: One-Script Install for Non-Developers (Windows first, managed PCs and Macs)
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:

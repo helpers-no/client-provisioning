@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: fix-mac-test-startup-line
+status: backlog
+owner: client-provisioning
+---
+
 # Plan: Fix the 8/9 startup-line failures in scripts-mac/devcontainer-toolbox/tests
 
 Make the Mac devcontainer-toolbox test scripts follow the script standard, so their folder can be part of CI.
@@ -10,7 +18,7 @@ Make the Mac devcontainer-toolbox test scripts follow the script standard, so th
 >
 > **UPDATE THIS PLAN AS YOU WORK:** Mark tasks `[x]` when done, add `— DONE` to phase headers, update status.
 
-## Status: Backlog. Changes files under `scripts-mac/`, so it needs an ask before implementing
+*Status note:* Changes files under `scripts-mac/`, so it needs an ask before implementing
 
 **Found:** 2026-09-25, while working on PLAN-rancher-124-and-host-checks. Confirmed independently by ops-dev (urb-agents #1523):
 

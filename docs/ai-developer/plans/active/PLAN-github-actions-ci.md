@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: plan
+ref: github-actions-ci
+status: active
+owner: client-provisioning
+---
+
 # Plan: GitHub Actions CI: validate bash and PowerShell, build and test the .intunewin (no publishing)
 
 Make CI the gate for every PR, because no host in the fleet can run `pwsh` (step 4a, approved by Terje on urb-agents #1520; endorsed by ops-dev on #1523).
@@ -11,7 +19,7 @@ Make CI the gate for every PR, because no host in the fleet can run `pwsh` (step
 >
 > **UPDATE THIS PLAN AS YOU WORK:** Mark tasks `[x]` when done, add `— DONE` to phase headers, update status.
 
-## Status: Active: **live on `main` since PR #20 (2026-09-25)**. Open: 1.5 (test folders) and 3.1 (branch protection, #1528)
+*Status note:* **live on `main` since PR #20 (2026-09-25)**. Open: 1.5 (test folders) and 3.1 (branch protection, #1528)
 
 **Why it's first:** tecMacDev has no `pwsh`, `docker`, `podman` or `dotnet`, and ops-dev runs on the same host. **Until CI exists, PowerShell changes either merge unvalidated or don't merge.** This plan gates [PLAN-rancher-124-and-host-checks](../active/PLAN-rancher-124-and-host-checks.md) (PR #18).
 
