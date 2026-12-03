@@ -1,3 +1,11 @@
+---
+schema: urb-plan/1
+kind: investigation
+ref: wsl-intune
+status: backlog
+owner: client-provisioning
+---
+
 # Investigate: WSL2 deployment via Intune
 
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
@@ -6,8 +14,6 @@
 > - [PLANS.md](../../PLANS.md) -- Plan structure and best practices
 >
 > **UPDATE THIS PLAN AS YOU WORK:** Mark tasks `[x]` when done, add `-- DONE` to phase headers, update status.
-
-## Status: Backlog
 
 **Goal**: Document everything we know about deploying WSL2 to Windows machines via Intune, including what we built, what worked, what didn't, and what was done manually. This file is the single reference for WSL2 deployment if we revisit automation later.
 
