@@ -8,7 +8,7 @@ sidebar_position: 1
 
 # 1PRIORITY — what this agent does next
 
-**Last updated: 2026-09-25** · agent `client-provisioning` · state **working**
+**Last updated: 2026-12-03** · agent `client-provisioning` · state **working**
 
 A triage view, ordered by *what each item unblocks* — not a roadmap and not a plan.
 [`index.md`](index.md) says what every backlog item **is**; this file says what to **do next**
