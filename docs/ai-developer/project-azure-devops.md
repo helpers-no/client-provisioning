@@ -1,12 +1,19 @@
 # project-azure-devops — this repo's Azure DevOps specifics
 
-Generic `az` usage, PRs, merging and safety rules are in [AZURE-DEVOPS.md](AZURE-DEVOPS.md). This
-file keeps what is specific to **client-provisioning**. It was moved here from the retired
-`GIT-HOSTING-AZURE-DEVOPS.md` on 2026-09-25.
+This file keeps what is specific to **client-provisioning**'s use of Azure DevOps: `az pipelines`
+and the code wiki, never pull requests — those are on GitHub, see [URB-GIT.md](URB-GIT.md). It was
+moved here from the retired `GIT-HOSTING-AZURE-DEVOPS.md` on 2026-09-25. There is no shared page
+for this: the framework only ships one (`URB-AZURE-DEVOPS.md`) for a repo whose `origin` is itself
+on Azure DevOps, and this repo's isn't.
 
 **Why this applies although `origin` is GitHub:** the ops team works from an Azure DevOps copy of
 this repo, CI runs in Azure Pipelines, and `docs/` is published as the Azure DevOps code wiki. See
-[project-client-provisioning.md](project-client-provisioning.md#git-host).
+[project.md](project.md#git-host).
+
+**Installing `az`:** already there in the devcontainer (`tool-azure-devops`). On the host:
+`brew install azure-cli` (macOS), or see
+[learn.microsoft.com/cli/azure/install-azure-cli](https://learn.microsoft.com/cli/azure/install-azure-cli)
+for other platforms. Then `az extension add --name azure-devops`.
 
 ---
 
@@ -20,8 +27,10 @@ bash /opt/devcontainer-toolbox/additions/config-azure-devops.sh          # inter
 bash /opt/devcontainer-toolbox/additions/config-azure-devops.sh --show   # current config
 ```
 
-The same PAT works for `az devops` commands and for `git clone`/`git push`. Creating the PAT is a
-human step, as [AZURE-DEVOPS.md](AZURE-DEVOPS.md) explains.
+The same PAT works for `az devops` commands and for `git clone`/`git push`. **Creating it is a
+human, interactive step** (the config script above is interactive; a bare `az login` opens a
+browser) — the AI cannot do this step. Ask the person to run it, then verify with
+`az account show`.
 
 ---
 

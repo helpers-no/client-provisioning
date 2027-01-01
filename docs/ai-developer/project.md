@@ -1,7 +1,7 @@
 # project-client-provisioning
 
-The authoritative description of **this** repository. The framework docs (`WORKFLOW.md`,
-`PLANS.md`, `GIT.md`, …) yield to this file when they disagree.
+The authoritative description of **this** repository. The framework docs (`URB-WORKFLOW.md`,
+`URB-PLANS.md`, `URB-GIT.md`, …) yield to this file when they disagree.
 
 ## What this repo is
 
@@ -110,8 +110,8 @@ Copy the matching block to the top of every plan or investigation file in `plans
 
 ```markdown
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
-> - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
-> - [PLANS.md](../../PLANS.md) — Plan structure and best practices
+> - [URB-WORKFLOW.md](../../URB-WORKFLOW.md) — The implementation process
+> - [URB-PLANS.md](../../URB-PLANS.md) — Plan structure and best practices
 > - [rules/script-standard.md](../../rules/script-standard.md) — Shared script standard
 > - [rules/bash.md](../../rules/bash.md) — Bash-specific rules
 >
@@ -122,8 +122,8 @@ Copy the matching block to the top of every plan or investigation file in `plans
 
 ```markdown
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
-> - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
-> - [PLANS.md](../../PLANS.md) — Plan structure and best practices
+> - [URB-WORKFLOW.md](../../URB-WORKFLOW.md) — The implementation process
+> - [URB-PLANS.md](../../URB-PLANS.md) — Plan structure and best practices
 > - [rules/script-standard.md](../../rules/script-standard.md) — Shared script standard
 > - [rules/powershell.md](../../rules/powershell.md) — PowerShell-specific rules
 >
@@ -134,8 +134,8 @@ Copy the matching block to the top of every plan or investigation file in `plans
 
 ```markdown
 > **IMPLEMENTATION RULES:** Before implementing this plan, read and follow:
-> - [WORKFLOW.md](../../WORKFLOW.md) — The implementation process
-> - [PLANS.md](../../PLANS.md) — Plan structure and best practices
+> - [URB-WORKFLOW.md](../../URB-WORKFLOW.md) — The implementation process
+> - [URB-PLANS.md](../../URB-PLANS.md) — Plan structure and best practices
 >
 > **UPDATE THIS PLAN AS YOU WORK:** Mark tasks `[x]` when done, add `— DONE` to phase headers, update status.
 ```
@@ -143,16 +143,18 @@ Copy the matching block to the top of every plan or investigation file in `plans
 ## Git host
 
 - **`origin` is GitHub**: `https://github.com/helpers-no/client-provisioning`. For PRs, issues and
-  releases, use the `gh` operations in [GIT.md](GIT.md).
+  releases, use the `gh` operations in [URB-GIT.md](URB-GIT.md).
 - **CI runs in Azure Pipelines**, and the ops team works from an Azure DevOps copy of this repo
-  (`azure-pipelines.yml`, `--repository-type tfsgit`, the code wiki). So
-  **[AZURE-DEVOPS.md](AZURE-DEVOPS.md) applies here even though `origin` is GitHub.** Do not delete
-  it as unused. The repo-specific pipeline and wiki commands are in
-  [project-azure-devops.md](project-azure-devops.md).
+  (`azure-pipelines.yml`, `--repository-type tfsgit`, the code wiki). **The framework's shared
+  `URB-AZURE-DEVOPS.md` is only generated for a repo whose `origin` is itself on Azure DevOps, so
+  this repo has none — use `az` here anyway, for pipelines and the wiki, never for PRs** (those
+  stay on GitHub). The commands are in [project-azure-devops.md](project-azure-devops.md), which
+  also has the one thing worth keeping from the old generic page: creating `az`'s credential is a
+  human, interactive step the AI cannot do.
 
 ## Devcontainer
 
-**Yes, [DEVCONTAINER.md](DEVCONTAINER.md) applies.** The repo uses the DevContainer Toolbox (DCT).
+**Yes** — the repo uses the DevContainer Toolbox (DCT).
 Generic DCT usage, such as `dev-env`, `dev-setup`, `dev-tools` and the tool inventory, is
 documented on the [DCT website](https://dct.sovereignsky.no/). Repo-specific parts:
 
@@ -204,12 +206,17 @@ documented on the [DCT website](https://dct.sovereignsky.no/). Repo-specific par
   `ops/bus/fleet-task.sh`, it is out of date: that script was deleted when the fleet moved to the
   compiled client (reported to the template maintainer on 2026-09-25). Use `urb`.
 - Do not clone urb-agents. Do not copy `protocol/` here.
-- **Keep the portable docs byte-identical to the template.** That covers `README`, `WORKFLOW`, `PLANS`,
-  `GIT`, `COORDINATION`, `VERIFICATION`, `WORKTREE`, `SECURITY`, `AZURE-DEVOPS` and `DEVCONTAINER`
-  (`README` has one link that is allowed to differ, to this file). Do not patch a defect in them
-  locally. Put the local override here and report the defect to the template maintainer. That way
-  the maintainer's fix syncs straight over instead of colliding with a local edit. The `fleet-task`
-  pointer above is an example: reported as urb-agents #1501, now #1503.
+- **The portable docs are machine-managed now, not hand-kept byte-identical.** `urb project-setup`
+  writes them and `urb-pages.yaml` (committed, do not edit it) records the hash each was given at.
+  Today that's `URB-README`, `URB-WORKFLOW`, `URB-PLANS`, `URB-GIT` (also covers worktrees —
+  `WORKTREE.md` no longer has its own page), `URB-COORDINATION`, `URB-VERIFICATION` and
+  `URB-SECURITY`. `URB-AZURE-DEVOPS.md` is only generated for a repo whose `origin` is itself on
+  Azure DevOps, so this repo never gets one — see "Git host" above for how `az` is still used here.
+  `DEVCONTAINER.md` has no shared page at all anymore; its repo-specific rules are in
+  "Devcontainer" above. Re-run `urb project-setup` to pick up template changes; if it would
+  overwrite a local fix, don't patch the page itself — put the override here and report the defect
+  to the template maintainer instead, so the next refresh doesn't collide with it. The `fleet-task`
+  pointer above is an example of exactly that: reported as urb-agents #1501, now #1503.
 
 ## Other documentation
 

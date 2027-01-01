@@ -6,9 +6,9 @@ This file is the entry point for Codex / OpenAI-family tooling and other agents.
 ## Short version
 
 - This repo is **`client-provisioning`** — host installers for managed Windows (Intune) and macOS (Jamf) machines.
-- Read [`docs/ai-developer/project-client-provisioning.md`](docs/ai-developer/project-client-provisioning.md)
+- Read [`docs/ai-developer/project.md`](docs/ai-developer/project.md)
   first; it is the authoritative project doc.
-- Read [`docs/ai-developer/README.md`](docs/ai-developer/README.md) next for the AI-developer
+- Read [`docs/ai-developer/URB-README.md`](docs/ai-developer/URB-README.md) next for the AI-developer
   workflow.
 - Plans live in [`docs/ai-developer/plans/`](docs/ai-developer/plans/).
 - **Anything published from this repo runs with admin rights on other people's managed machines.**

@@ -6,7 +6,7 @@ This repo uses [Claude Code](https://docs.anthropic.com/en/docs/claude-code) (An
 
 ## Setting Up Claude Code
 
-Claude Code was installed using `dev-setup` (see [Devcontainer Toolbox](ai-developer/DEVCONTAINER.md) for how to install and manage tools). It is listed in `enabled-tools.conf` so it auto-installs on every container rebuild. You just need to authenticate.
+Claude Code was installed using `dev-setup` (see [project.md](ai-developer/project.md#devcontainer) and the [DCT website](https://dct.sovereignsky.no/) for how to install and manage tools). It is listed in `enabled-tools.conf` so it auto-installs on every container rebuild. You just need to authenticate.
 
 ### First-time setup
 
@@ -111,12 +111,12 @@ See how previous work was planned and executed:
 
 Detailed docs on workflow, script standards, validation tools, and templates.
 
-**Start here:** [ai-developer/README.md](ai-developer/README.md)
+**Start here:** [ai-developer/URB-README.md](ai-developer/URB-README.md)
 
 | Document | What it covers |
 |----------|----------------|
-| [Workflow](ai-developer/WORKFLOW.md) | Plan-to-implementation flow |
-| [Plans](ai-developer/PLANS.md) | Plan structure, templates, and status tracking |
+| [Workflow](ai-developer/URB-WORKFLOW.md) | Plan-to-implementation flow |
+| [Plans](ai-developer/URB-PLANS.md) | Plan structure, templates, and status tracking |
 | [Script Standard](ai-developer/rules/script-standard.md) | Shared standard for all scripts (metadata, help, logging, errors) |
 | [Bash Rules](ai-developer/rules/bash.md) | Bash-specific rules, conventions, and platform gotchas |
 
@@ -126,8 +126,8 @@ Detailed docs on workflow, script standards, validation tools, and templates.
 
 | Document | What it covers |
 |----------|----------------|
-| [Git Hosting: Azure DevOps](ai-developer/AZURE-DEVOPS.md) | PRs, merging, wiki, work items — az CLI commands |
-| [Devcontainer Toolbox](ai-developer/DEVCONTAINER.md) | Discover, install, and manage devcontainer tools |
+| [Git Hosting: Azure DevOps](ai-developer/project.md#git-host) | PRs on GitHub; `az` for pipelines and the code wiki — this repo's own specifics, no shared page (origin is GitHub) |
+| [Devcontainer Toolbox](ai-developer/project.md#devcontainer) | Discover, install, and manage devcontainer tools — repo specifics, plus the [DCT website](https://dct.sovereignsky.no/) |
 
 ---
 
